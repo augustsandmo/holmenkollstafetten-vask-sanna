@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Holmenkollstafetten 2026 — Vaskeladden vs Sanna</title>
+<style>
+  :root {
+    --neon: #CFFF04;
+    --purple: #ACA8DF;
+    --dark: #0A0A09;
+    --light: #FFFAEF;
+    --card: rgba(255,255,255,0.04);
+    --card2: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.12);
+    --muted: rgba(255,250,239,0.55);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--dark); color: var(--light); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  body { padding: 32px 20px 100px; max-width: 1280px; margin: 0 auto; line-height: 1.4; }
+  h1 { font-family: Poppins, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: clamp(28px, 4.5vw, 52px); letter-spacing: -0.02em; margin: 0; line-height: 1.05; }
+  h2 { font-family: Poppins, sans-serif; font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+  h3 { font-family: Poppins, sans-serif; font-size: 14px; margin: 0 0 12px; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.06em; }
+  p { margin: 0 0 12px; }
+  .meta { color: var(--muted); font-size: 13px; margin: 8px 0 32px; }
+  .meta b { color: var(--light); font-weight: 600; }
+
+  /* Scoreboard */
+  .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; margin-bottom: 28px; }
+  .team-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
+  .team-card.aug { border-color: rgba(207,255,4,0.30); }
+  .team-card.san { border-color: rgba(172,168,223,0.30); text-align: right; }
+  .team-card .label { font-family: Poppins, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .team-card .name { font-family: Poppins, sans-serif; font-weight: 700; font-size: 26px; margin: 4px 0 8px; }
+  .team-card.aug .name { color: var(--neon); }
+  .team-card.san .name { color: var(--purple); }
+  .team-card .time { font-family: Poppins, sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1; letter-spacing: -0.02em; }
+  .team-card .pace { font-size: 13px; opacity: 0.65; margin-top: 4px; }
+  .vs-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 130px; padding: 16px 18px; background: var(--card2); border: 1px solid var(--line); border-radius: 18px; text-align: center; }
+  .vs-pill .gap-num { font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; color: var(--purple); line-height: 1; }
+  .vs-pill .gap-label { font-size: 11px; opacity: 0.7; margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .vs-pill .winner { font-size: 11px; margin-top: 8px; padding: 2px 10px; background: var(--purple); color: var(--dark); border-radius: 999px; font-weight: 700; letter-spacing: 0.04em; }
+
+  /* Map stage */
+  .stage { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 20px; }
+  .stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 24px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(207,255,4,0.10) 0%, rgba(207,255,4,0.02) 60%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(207,255,4,0.28);
+    border-radius: 16px;
+    transition: border-color 400ms, background 400ms;
+  }
+  .sh-left { min-width: 0; flex: 1; }
+  .sh-leg-num {
+    font-family: Poppins, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #CFFF04;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .sh-runner {
+    font-family: Poppins, sans-serif;
+    font-size: clamp(34px, 5.5vw, 60px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #CFFF04;
+    margin: 6px 0 4px;
+    display: block;
+  }
+  .sh-leg-name {
+    font-family: Poppins, sans-serif;
+    font-size: clamp(15px, 1.8vw, 20px);
+    font-weight: 600;
+    color: var(--light);
+    opacity: 0.9;
+  }
+  .sh-runner-line { font-size: 12px; opacity: 0.6; margin-top: 4px; letter-spacing: 0.04em; }
+  .sh-right { text-align: right; flex-shrink: 0; }
+  .sh-dist-num {
+    font-family: Poppins, sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
+    color: #CFFF04;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .sh-dist-label {
+    font-size: 10px;
+    opacity: 0.6;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  /* When Sanna is on a later leg, header gets a purple accent */
+  .stage-header.divergent { border-color: rgba(172,168,223,0.45); }
+  @keyframes header-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(207,255,4,0.40); }
+    100% { box-shadow: 0 0 0 14px rgba(207,255,4,0); }
+  }
+  @media (max-width: 600px) {
+    .stage-header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 18px; }
+    .sh-right { text-align: left; }
+  }
+  @media (max-width: 900px) {
+    .stage-grid { grid-template-columns: 1fr; }
+    .scoreboard { grid-template-columns: 1fr 1fr; }
+    .vs-pill { grid-column: 1 / -1; flex-direction: row; gap: 12px; }
+  }
+  .map-wrap { position: relative; background: linear-gradient(180deg, #0d0d0c 0%, #050504 100%); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .map-wrap svg { width: 100%; height: auto; display: block; }
+  .map-overlay { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; flex-direction: column; pointer-events: none; }
+  .map-overlay .race-time { font-family: Poppins, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .map-overlay .race-status { font-size: 12px; opacity: 0.7; }
+
+  /* HUD panel */
+  .hud { display: flex; flex-direction: column; gap: 14px; }
+  .hud-card { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .hud-card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .hud-card .row + .row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .hud-card .label-mini { font-size: 11px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.05em; }
+  .hud-card .val { font-family: Poppins, sans-serif; font-weight: 600; font-size: 18px; }
+  .hud-card .val.aug { color: var(--neon); }
+  .hud-card .val.san { color: var(--purple); }
+  .hud-card .runner-name { font-size: 13px; opacity: 0.85; }
+  .hud-card.gap-now .gap-val { font-family: Poppins, sans-serif; font-weight: 700; font-size: 32px; line-height: 1; }
+  .hud-card.gap-now .gap-leader { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+  /* Controls */
+  .controls { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .btn { background: var(--card2); border: 1px solid var(--line); color: var(--light); padding: 10px 16px; border-radius: 10px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: background 150ms; }
+  .btn:hover { background: rgba(255,255,255,0.10); }
+  .btn.primary { background: var(--neon); color: var(--dark); border-color: var(--neon); }
+  .btn.primary:hover { background: rgba(207,255,4,0.85); }
+  .scrub-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+  .scrub-labels { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--light); border-radius: 50%; margin-top: -6px; cursor: pointer; }
+  input[type=range]::-moz-range-track { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: var(--light); border: none; border-radius: 50%; cursor: pointer; }
+  .speed-select { background: var(--card2); border: 1px solid var(--line); color: var(--light); padding: 8px 10px; border-radius: 8px; font-size: 12px; font-family: inherit; }
+
+  /* Elevation */
+  .elevation { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 20px; }
+  .elevation svg { width: 100%; height: 200px; display: block; }
+
+  /* Legs table */
+  .legs { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin-bottom: 20px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 6px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { font-weight: 600; opacity: 0.65; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding-bottom: 12px; }
+  td.gap-aug { color: var(--neon); }
+  td.gap-san { color: var(--purple); }
+  tr.lead-aug td:first-child { border-left: 3px solid var(--neon); padding-left: 10px; }
+  tr.lead-san td:first-child { border-left: 3px solid var(--purple); padding-left: 10px; }
+  tr.row-clickable { cursor: pointer; }
+  tr.row-clickable:hover { background: rgba(255,255,255,0.04); }
+  .runner { color: var(--neon); font-weight: 600; }
+  .badge-fastest { display: inline-block; margin-left: 6px; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: rgba(207,255,4,0.18); color: var(--neon); }
+  .badge-fastest.san { background: rgba(172,168,223,0.18); color: var(--purple); }
+
+  /* Narrative */
+  .story { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; margin-bottom: 20px; }
+  .story p { font-size: 15px; line-height: 1.65; color: rgba(255,250,239,0.88); }
+  .story strong.aug { color: var(--neon); font-weight: 700; }
+  .story strong.san { color: var(--purple); font-weight: 700; }
+  .moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+  .moment { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .moment .m-label { font-size: 10px; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.06em; }
+  .moment .m-val { font-family: Poppins, sans-serif; font-weight: 700; font-size: 18px; margin-top: 2px; }
+
+  .footer-note { color: var(--muted); font-size: 11px; text-align: center; margin-top: 28px; }
+  .footer-note a { color: var(--purple); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Holmenkollstafetten</h1>
+  <div class="meta"><b>Vaskeladden</b> mot <b>Sanna</b> · 15 etapper · 18,5 km · St. Hanshaugen → Holmenkollen → Bislett</div>
+</header>
+
+<section class="scoreboard">
+  <div class="team-card aug">
+    <div class="label">Vaskeladden</div>
+    <div class="name">59:30</div>
+    <div class="pace">3:13 min/km · plass 200/271 totalt</div>
+  </div>
+  <div class="vs-pill">
+    <div class="gap-num">+11s</div>
+    <div class="gap-label">Sanna foran</div>
+    <div class="winner">Sanna vinner</div>
+  </div>
+  <div class="team-card san">
+    <div class="label">Sanna</div>
+    <div class="name">59:19</div>
+    <div class="pace">3:13 min/km · plass 271/?? totalt</div>
+  </div>
+</section>
+
+<section class="stage">
+  <div class="stage-header" id="stage-header">
+    <div class="sh-left">
+      <div class="sh-leg-num">Etappe <span id="sh-num">1</span> / 15</div>
+      <span class="sh-runner" id="sh-runner">August</span>
+      <div class="sh-leg-name" id="sh-name">St. Hanshaugen</div>
+      <div class="sh-runner-line">løper for Vaskeladden</div>
+    </div>
+    <div class="sh-right">
+      <div class="sh-dist-num"><span id="sh-dist">1,10</span></div>
+      <div class="sh-dist-label">km på etappen</div>
+    </div>
+  </div>
+  <div class="stage-grid">
+    <div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1000 1150" preserveAspectRatio="xMidYMid meet" aria-label="Kart over Holmenkollstafetten-løypa">
+          <defs>
+            <radialGradient id="terrain" cx="50%" cy="20%" r="80%">
+              <stop offset="0%" stop-color="rgba(207,255,4,0.05)"/>
+              <stop offset="60%" stop-color="rgba(255,255,255,0.01)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="1000" height="1150" fill="url(#grid)"/>
+          <rect x="0" y="0" width="1000" height="1150" fill="url(#terrain)"/>
+          <!-- Ski jump landmark hint -->
+          <g id="landmarks" opacity="0.45" font-family="Poppins, sans-serif" font-size="10" fill="rgba(255,250,239,0.55)" letter-spacing="0.08em">
+            <text x="50" y="50" text-transform="uppercase">Holmenkollen</text>
+            <line x1="50" y1="58" x2="120" y2="58" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <text x="50" y="1100" text-transform="uppercase">Sentrum / Bislett</text>
+            <line x1="50" y1="1090" x2="180" y2="1090" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          </g>
+          <!-- North arrow -->
+          <g transform="translate(940, 60)" opacity="0.6">
+            <circle r="22" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)"/>
+            <path d="M 0,-14 L 5,8 L 0,4 L -5,8 Z" fill="#FFFAEF"/>
+            <text y="-26" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#FFFAEF" opacity="0.85">N</text>
+          </g>
+          <!-- Route path goes here, populated by JS -->
+          <g id="route-layer"></g>
+          <!-- Checkpoints -->
+          <g id="checkpoints"></g>
+          <!-- Team dots -->
+          <g id="teams"></g>
+        </svg>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="play-btn">▶ Spill av</button>
+        <div class="scrub-wrap">
+          <input type="range" id="scrub" min="0" max="3570" value="0" step="1"/>
+          <div class="scrub-labels">
+            <span>00:00</span>
+            <span id="scrub-now">00:00</span>
+            <span>59:30</span>
+          </div>
+        </div>
+        <select class="speed-select" id="speed">
+          <option value="20">20×</option>
+          <option value="50" selected>50×</option>
+          <option value="100">100×</option>
+          <option value="200">200×</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-card">
+        <div class="row"><span class="label-mini">Løpstid</span><span class="val" id="hud-race-time">00:00</span></div>
+        <div class="row"><span class="label-mini">Sted</span><span class="val" id="hud-leg-num" style="font-size:14px">—</span></div>
+      </div>
+
+      <div class="hud-card">
+        <div class="row">
+          <div>
+            <div class="label-mini" style="color:#CFFF04">Vaskeladden</div>
+            <div class="runner-name" id="hud-aug-runner">—</div>
+          </div>
+          <div style="text-align:right">
+            <div class="val aug" id="hud-aug-dist">0,00 km</div>
+            <div class="label-mini" id="hud-aug-leg">etappe 1/15</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <div class="label-mini" style="color:#ACA8DF">Sanna</div>
+            <div class="runner-name">etappe-løper</div>
+          </div>
+          <div style="text-align:right">
+            <div class="val san" id="hud-san-dist">0,00 km</div>
+            <div class="label-mini" id="hud-san-leg">etappe 1/15</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card gap-now">
+        <div class="label-mini">Avstand mellom lag</div>
+        <div class="gap-val" id="hud-gap">—</div>
+        <div class="gap-leader" id="hud-leader">venter på start</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="elevation">
+  <h2>Høydeprofil</h2>
+  <h3>Bislett 70 moh → Besserud 330 moh → Bislett</h3>
+  <svg id="elevation" viewBox="0 0 1000 200" preserveAspectRatio="none"></svg>
+</section>
+
+<section class="legs">
+  <h2>Etappe for etappe</h2>
+  <h3>Klikk på en rad for å hoppe til det øyeblikket</h3>
+  <table id="legs-table"></table>
+</section>
+
+<section class="story">
+  <h2>Historien</h2>
+  <p>
+    <strong class="aug">August</strong> åpnet for Vaskeladden og fikk et lite forsprang på 4 sekunder ved St. Hanshaugen.
+    <strong class="aug">Haakon</strong> bygde det videre — 17 sekunder ved Norabakken. Men <strong class="san">Sanna</strong> bet seg fast.
+    Ved <strong>Besserud</strong>, høyeste punkt på løypa (330 moh), hadde de snudd det: Sanna ledet med 16 sekunder. På
+    <strong>Den lange</strong> — 2840 m, løypas lengste — drog Sanna fra og lå <strong>1:10</strong> foran ved Frognerparken.
+    Da kom Vaskeladden tilbake. På de siste fire korte etappene (Dumpa, Trappa, Sjarmøren, Bislett) tok laget igjen
+    <strong>59 sekunder</strong>. Men det var ikke nok. <strong class="san">Sanna</strong> holdt unna med <strong>11 sekunder</strong> over målstreken på Bislett.
+  </p>
+  <div class="moments">
+    <div class="moment"><div class="m-label">Største ledelse</div><div class="m-val" style="color:var(--purple)">+1:10 Sanna</div><div style="font-size:11px;opacity:0.6">ved Frognerparken</div></div>
+    <div class="moment"><div class="m-label">Innspart sluttspurt</div><div class="m-val" style="color:var(--neon)">59s</div><div style="font-size:11px;opacity:0.6">siste 4 etapper</div></div>
+    <div class="moment"><div class="m-label">Raskeste etappe</div><div class="m-val">2:33 min/km</div><div style="font-size:11px;opacity:0.6">Utforetappen, begge lag</div></div>
+    <div class="moment"><div class="m-label">Endelig avstand</div><div class="m-val" style="color:var(--purple)">11s</div><div style="font-size:11px;opacity:0.6">Sanna vinner</div></div>
+  </div>
+</section>
+
+<div class="footer-note">
+  Kartet bygger på offisielle koordinater fra <a href="https://holmenkollstafetten.no/forbered/etappeguide" target="_blank">holmenkollstafetten.no</a>.
+  Distanser per etappe fra etappeguiden, høyder estimert.
+</div>
+
+<script>
+// ============================================================================
+// DATA
+// ============================================================================
+
+// 16 points: start (Knud Knudsens plass) + 15 etappemål
+// Coordinates approximate, sourced from OSM + Holmenkollstafetten etappeguide
+const POINTS = [
+  { name: "Start (Knud Knudsens plass)", lat: 59.9244, lon: 10.7387, elev: 70 },
+  { name: "St. Hanshaugen",              lat: 59.9265, lon: 10.7370, elev: 95 },
+  { name: "Norabakken",                  lat: 59.9300, lon: 10.7295, elev: 100 },
+  { name: "Blåsen",                      lat: 59.9302, lon: 10.7245, elev: 81 },
+  { name: "Berg og dal",                 lat: 59.9415, lon: 10.7167, elev: 100 },
+  { name: "Forskningsparken",            lat: 59.9447, lon: 10.7042, elev: 145 },
+  { name: "Lille Besserud",              lat: 59.9528, lon: 10.6948, elev: 210 },
+  { name: "Besserud",                    lat: 59.9614, lon: 10.6784, elev: 330 },
+  { name: "Utforetappen (Gressbanen)",   lat: 59.9514, lon: 10.6839, elev: 225 },
+  { name: "Gressbanen (Holmendammen)",   lat: 59.9494, lon: 10.6911, elev: 190 },
+  { name: "Den lange (Frognerparken)",   lat: 59.9269, lon: 10.7028, elev: 80 },
+  { name: "Frognerparken (Nordraaks gate)", lat: 59.9233, lon: 10.7095, elev: 70 },
+  { name: "Dumpa (Arno Bergs plass)",    lat: 59.9210, lon: 10.7150, elev: 60 },
+  { name: "Trappa (Camilla Colletts vei)", lat: 59.9213, lon: 10.7227, elev: 70 },
+  { name: "Sjarmøren (Bislettgata)",     lat: 59.9252, lon: 10.7327, elev: 70 },
+  { name: "Bislett Stadion (mål)",       lat: 59.9249, lon: 10.7335, elev: 70 },
+];
+
+// Distances per leg in meters (sum = 18450)
+const LEG_DISTANCES = [1100, 1070, 600, 1910, 1260, 1240, 1790, 1810, 630, 2840, 1530, 370, 1080, 720, 500];
+
+// Cumulative distances at each of 16 points
+const CUM_DIST = LEG_DISTANCES.reduce((acc, d) => { acc.push(acc[acc.length-1] + d); return acc; }, [0]);
+const TOTAL_DIST = CUM_DIST[CUM_DIST.length - 1];
+
+// Vaskeladden runners and cumulative times in seconds
+const VASK_RUNNERS = ["August", "Haakon", "Herman", "Emil", "Sander N", "Julie", "Sander H", "Jørgen", "Tiril", "Mats", "Simen", "Jacob", "Eirik", "Petter", "Patrick"];
+const VASK_CUM = [0, 208, 408, 536, 908, 1142, 1455, 1862, 2138, 2263, 2792, 3081, 3147, 3361, 3488, 3570];
+const SANNA_CUM = [0, 212, 425, 554, 949, 1169, 1467, 1846, 2118, 2234, 2722, 2994, 3063, 3273, 3429, 3559];
+
+const TOTAL_TIME = Math.max(VASK_CUM[15], SANNA_CUM[15]);
+
+// ============================================================================
+// PROJECTION
+// ============================================================================
+
+const VIEW_W = 1000;
+const VIEW_H = 1150;
+const PAD = 70;
+
+const lats = POINTS.map(p => p.lat), lons = POINTS.map(p => p.lon);
+const minLat = Math.min(...lats) - 0.003;
+const maxLat = Math.max(...lats) + 0.003;
+const minLon = Math.min(...lons) - 0.005;
+const maxLon = Math.max(...lons) + 0.005;
+const midLat = (minLat + maxLat) / 2;
+const cosLat = Math.cos(midLat * Math.PI / 180);
+
+const geoW = (maxLon - minLon) * cosLat;
+const geoH = maxLat - minLat;
+const innerW = VIEW_W - 2 * PAD;
+const innerH = VIEW_H - 2 * PAD;
+const scale = Math.min(innerW / geoW, innerH / geoH);
+const fitW = geoW * scale;
+const fitH = geoH * scale;
+const offX = (VIEW_W - fitW) / 2;
+const offY = (VIEW_H - fitH) / 2;
+
+function project(lat, lon) {
+  const x = offX + (lon - minLon) * cosLat * scale;
+  const y = offY + (maxLat - lat) * scale;
+  return [x, y];
+}
+
+const PROJ = POINTS.map(p => project(p.lat, p.lon));
+
+// ============================================================================
+// PATH (Catmull-Rom → Bezier through projected points)
+// ============================================================================
+
+function catmullRomPath(pts) {
+  if (pts.length < 2) return "";
+  let d = `M ${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] || pts[i + 1];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`;
+  }
+  return d;
+}
+
+const ROUTE_D = catmullRomPath(PROJ);
+
+// ============================================================================
+// RENDER MAP
+// ============================================================================
+
+const ns = "http://www.w3.org/2000/svg";
+const routeLayer = document.getElementById("route-layer");
+
+// 1) Outer glow path
+const glowPath = document.createElementNS(ns, "path");
+glowPath.setAttribute("d", ROUTE_D);
+glowPath.setAttribute("fill", "none");
+glowPath.setAttribute("stroke", "rgba(255,250,239,0.18)");
+glowPath.setAttribute("stroke-width", "10");
+glowPath.setAttribute("stroke-linecap", "round");
+glowPath.setAttribute("stroke-linejoin", "round");
+glowPath.setAttribute("filter", "url(#softglow)");
+routeLayer.appendChild(glowPath);
+
+// 2) Main route line
+const mainPath = document.createElementNS(ns, "path");
+mainPath.setAttribute("id", "race-path");
+mainPath.setAttribute("d", ROUTE_D);
+mainPath.setAttribute("fill", "none");
+mainPath.setAttribute("stroke", "rgba(255,250,239,0.65)");
+mainPath.setAttribute("stroke-width", "2.5");
+mainPath.setAttribute("stroke-linecap", "round");
+mainPath.setAttribute("stroke-linejoin", "round");
+routeLayer.appendChild(mainPath);
+
+// 3) Direction tick marks (every 1km marker)
+const totalLength = mainPath.getTotalLength();
+const KM_INTERVAL = 1000; // every 1 km
+for (let km = 1; km < TOTAL_DIST / 1000; km++) {
+  const frac = (km * 1000) / TOTAL_DIST;
+  const pt = mainPath.getPointAtLength(frac * totalLength);
+  const tick = document.createElementNS(ns, "circle");
+  tick.setAttribute("cx", pt.x);
+  tick.setAttribute("cy", pt.y);
+  tick.setAttribute("r", "1.5");
+  tick.setAttribute("fill", "rgba(255,255,255,0.28)");
+  routeLayer.appendChild(tick);
+}
+
+// Checkpoints (numbered)
+const checkpointsLayer = document.getElementById("checkpoints");
+PROJ.forEach((pt, i) => {
+  if (i === 0) {
+    // Start marker (square)
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("transform", `translate(${pt[0]},${pt[1]})`);
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", -8); r.setAttribute("y", -8);
+    r.setAttribute("width", 16); r.setAttribute("height", 16);
+    r.setAttribute("fill", "#FFFAEF");
+    r.setAttribute("rx", 2);
+    g.appendChild(r);
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("y", 3);
+    t.setAttribute("font-family", "Poppins, sans-serif"); t.setAttribute("font-size", "10");
+    t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#0A0A09");
+    t.textContent = "S";
+    g.appendChild(t);
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("y", -16); lbl.setAttribute("text-anchor", "middle");
+    lbl.setAttribute("font-family", "Poppins, sans-serif"); lbl.setAttribute("font-size", "11");
+    lbl.setAttribute("font-weight", "600"); lbl.setAttribute("fill", "#FFFAEF");
+    lbl.textContent = "Start";
+    g.appendChild(lbl);
+    checkpointsLayer.appendChild(g);
+    return;
+  }
+  if (i === 15) {
+    // Finish marker (target)
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("transform", `translate(${pt[0]},${pt[1]})`);
+    const c1 = document.createElementNS(ns, "circle");
+    c1.setAttribute("r", 11); c1.setAttribute("fill", "#CFFF04");
+    g.appendChild(c1);
+    const c2 = document.createElementNS(ns, "circle");
+    c2.setAttribute("r", 6); c2.setAttribute("fill", "#0A0A09");
+    g.appendChild(c2);
+    const c3 = document.createElementNS(ns, "circle");
+    c3.setAttribute("r", 2); c3.setAttribute("fill", "#CFFF04");
+    g.appendChild(c3);
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("y", 26); lbl.setAttribute("text-anchor", "middle");
+    lbl.setAttribute("font-family", "Poppins, sans-serif"); lbl.setAttribute("font-size", "11");
+    lbl.setAttribute("font-weight", "700"); lbl.setAttribute("fill", "#CFFF04");
+    lbl.textContent = "MÅL Bislett";
+    g.appendChild(lbl);
+    checkpointsLayer.appendChild(g);
+    return;
+  }
+  const g = document.createElementNS(ns, "g");
+  g.setAttribute("transform", `translate(${pt[0]},${pt[1]})`);
+  const c = document.createElementNS(ns, "circle");
+  c.setAttribute("r", 10);
+  c.setAttribute("fill", "#0A0A09");
+  c.setAttribute("stroke", "rgba(255,250,239,0.6)");
+  c.setAttribute("stroke-width", "1.5");
+  g.appendChild(c);
+  const t = document.createElementNS(ns, "text");
+  t.setAttribute("text-anchor", "middle"); t.setAttribute("y", 4);
+  t.setAttribute("font-family", "Poppins, sans-serif"); t.setAttribute("font-size", "10");
+  t.setAttribute("font-weight", "600"); t.setAttribute("fill", "#FFFAEF");
+  t.textContent = i;
+  g.appendChild(t);
+  // Label position — adjust to avoid clutter
+  const labels = {
+    1: { dx: 14, dy: 4, anchor: "start" },
+    2: { dx: 14, dy: 4, anchor: "start" },
+    3: { dx: -14, dy: 4, anchor: "end" },
+    4: { dx: -14, dy: 4, anchor: "end" },
+    5: { dx: -14, dy: 4, anchor: "end" },
+    6: { dx: -14, dy: 4, anchor: "end" },
+    7: { dx: 14, dy: -4, anchor: "start" },
+    8: { dx: 14, dy: 4, anchor: "start" },
+    9: { dx: 14, dy: 4, anchor: "start" },
+    10: { dx: -14, dy: 4, anchor: "end" },
+    11: { dx: -14, dy: 4, anchor: "end" },
+    12: { dx: -14, dy: 4, anchor: "end" },
+    13: { dx: -14, dy: 14, anchor: "end" },
+    14: { dx: 14, dy: 4, anchor: "start" },
+  };
+  const lc = labels[i] || { dx: 14, dy: 4, anchor: "start" };
+  const nm = document.createElementNS(ns, "text");
+  nm.setAttribute("x", lc.dx); nm.setAttribute("y", lc.dy);
+  nm.setAttribute("text-anchor", lc.anchor);
+  nm.setAttribute("font-family", "Poppins, sans-serif"); nm.setAttribute("font-size", "10");
+  nm.setAttribute("font-weight", "500"); nm.setAttribute("fill", "rgba(255,250,239,0.85)");
+  nm.textContent = POINTS[i].name.split(" (")[0];
+  g.appendChild(nm);
+  checkpointsLayer.appendChild(g);
+});
+
+// Highlight peak (Besserud)
+const peakIdx = 7;
+const peakPt = PROJ[peakIdx];
+const peakHalo = document.createElementNS(ns, "circle");
+peakHalo.setAttribute("cx", peakPt[0]); peakHalo.setAttribute("cy", peakPt[1]);
+peakHalo.setAttribute("r", 22); peakHalo.setAttribute("fill", "none");
+peakHalo.setAttribute("stroke", "rgba(207,255,4,0.35)"); peakHalo.setAttribute("stroke-width", "1.5");
+peakHalo.setAttribute("stroke-dasharray", "3 3");
+checkpointsLayer.insertBefore(peakHalo, checkpointsLayer.firstChild);
+const peakLabel = document.createElementNS(ns, "text");
+peakLabel.setAttribute("x", peakPt[0]); peakLabel.setAttribute("y", peakPt[1] - 30);
+peakLabel.setAttribute("text-anchor", "middle"); peakLabel.setAttribute("font-family", "Poppins, sans-serif");
+peakLabel.setAttribute("font-size", "9"); peakLabel.setAttribute("fill", "#CFFF04");
+peakLabel.setAttribute("letter-spacing", "0.06em"); peakLabel.textContent = "330 MOH ↑";
+checkpointsLayer.appendChild(peakLabel);
+
+// Team dots
+const teamsLayer = document.getElementById("teams");
+function makeTeamDot(color, idSuffix) {
+  const g = document.createElementNS(ns, "g");
+  g.setAttribute("id", "team-" + idSuffix);
+  const halo = document.createElementNS(ns, "circle");
+  halo.setAttribute("r", 14); halo.setAttribute("fill", color); halo.setAttribute("opacity", "0.25");
+  halo.setAttribute("filter", "url(#glow)");
+  g.appendChild(halo);
+  const dot = document.createElementNS(ns, "circle");
+  dot.setAttribute("r", 8); dot.setAttribute("fill", color);
+  dot.setAttribute("stroke", "#0A0A09"); dot.setAttribute("stroke-width", "2");
+  g.appendChild(dot);
+  return g;
+}
+const augDot = makeTeamDot("#CFFF04", "aug");
+const sanDot = makeTeamDot("#ACA8DF", "san");
+teamsLayer.appendChild(augDot);
+teamsLayer.appendChild(sanDot);
+
+// ============================================================================
+// ELEVATION PROFILE
+// ============================================================================
+
+(function drawElevation() {
+  const svg = document.getElementById("elevation");
+  const W = 1000, H = 200, padL = 50, padR = 20, padT = 20, padB = 40;
+  const elevs = POINTS.map(p => p.elev);
+  const maxE = Math.max(...elevs), minE = Math.min(...elevs);
+  const xs = CUM_DIST.map(d => padL + (d / TOTAL_DIST) * (W - padL - padR));
+  const ys = elevs.map(e => padT + (1 - (e - minE) / (maxE - minE)) * (H - padT - padB));
+
+  let d = `M ${xs[0]} ${H - padB} L ${xs[0]} ${ys[0]}`;
+  for (let i = 1; i < xs.length; i++) {
+    const cx = (xs[i-1] + xs[i]) / 2;
+    d += ` Q ${cx},${ys[i-1]} ${(cx + xs[i])/2},${(ys[i-1]+ys[i])/2}`;
+    d += ` T ${xs[i]},${ys[i]}`;
+  }
+  d += ` L ${xs[xs.length-1]},${H - padB} Z`;
+
+  let html = "";
+  // gridlines
+  for (let e = 50; e <= 350; e += 50) {
+    if (e < minE - 10 || e > maxE + 10) continue;
+    const y = padT + (1 - (e - minE) / (maxE - minE)) * (H - padT - padB);
+    html += `<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,0.05)"/>`;
+    html += `<text x="${padL-6}" y="${y+3}" fill="rgba(255,250,239,0.4)" font-size="9" text-anchor="end">${e}</text>`;
+  }
+  html += `<path d="${d}" fill="rgba(207,255,4,0.10)" stroke="#CFFF04" stroke-width="1.5"/>`;
+
+  // checkpoint markers + labels
+  POINTS.forEach((p, i) => {
+    if (i === 0 || i === 15) return;
+    html += `<circle cx="${xs[i]}" cy="${ys[i]}" r="2.5" fill="#CFFF04"/>`;
+    if (i === 7) {
+      html += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${ys[i]-2}" y2="${padT-2}" stroke="rgba(207,255,4,0.6)" stroke-dasharray="2 2"/>`;
+      html += `<text x="${xs[i]}" y="${padT-6}" text-anchor="middle" fill="#CFFF04" font-size="10" font-weight="600">Besserud 330m</text>`;
+    }
+    html += `<text x="${xs[i]}" y="${H-padB+14}" text-anchor="middle" fill="rgba(255,250,239,0.5)" font-size="9" transform="rotate(-25 ${xs[i]} ${H-padB+14})">${i}</text>`;
+  });
+  // start/finish labels
+  html += `<text x="${xs[0]}" y="${H-padB+18}" fill="rgba(255,250,239,0.7)" font-size="10" text-anchor="middle">START</text>`;
+  html += `<text x="${xs[15]}" y="${H-padB+18}" fill="rgba(255,250,239,0.7)" font-size="10" text-anchor="middle">MÅL</text>`;
+
+  svg.innerHTML = html;
+})();
+
+// ============================================================================
+// LEG TABLE
+// ============================================================================
+
+(function drawLegs() {
+  const t = document.getElementById("legs-table");
+  let html = `<thead><tr>
+    <th>#</th><th>Etappe</th><th>Løper (Vask)</th>
+    <th>Distanse</th>
+    <th>Vask split</th><th>Vask tempo</th>
+    <th>San split</th><th>San tempo</th>
+    <th>Avstand etter</th>
+  </tr></thead><tbody>`;
+
+  function fmt(s) { const m = Math.floor(s/60), r = s%60; return `${m}:${r.toString().padStart(2,"0")}`; }
+  function pace(splitSec, distM) {
+    if (!distM) return "—";
+    const ppk = splitSec / (distM/1000);
+    const m = Math.floor(ppk/60), s = Math.round(ppk%60);
+    return `${m}:${s.toString().padStart(2,"0")}`;
+  }
+
+  for (let i = 1; i <= 15; i++) {
+    const vSplit = VASK_CUM[i] - VASK_CUM[i-1];
+    const sSplit = SANNA_CUM[i] - SANNA_CUM[i-1];
+    const dist = LEG_DISTANCES[i-1];
+    const gap = VASK_CUM[i] - SANNA_CUM[i]; // negative = aug ahead, positive = san ahead
+    const cls = gap > 0 ? "lead-san" : (gap < 0 ? "lead-aug" : "");
+    const gapStr = gap === 0 ? "—" : (gap > 0 ? `+${gap}s San` : `+${-gap}s Vask`);
+    const gapCls = gap > 0 ? "gap-san" : (gap < 0 ? "gap-aug" : "");
+    const fasterTeam = vSplit < sSplit ? "aug" : (sSplit < vSplit ? "san" : "");
+    const vBadge = fasterTeam === "aug" ? `<span class="badge-fastest">raskest</span>` : "";
+    const sBadge = fasterTeam === "san" ? `<span class="badge-fastest san">raskest</span>` : "";
+    html += `<tr class="${cls} row-clickable" data-jump="${VASK_CUM[i]}">
+      <td>${i}</td>
+      <td>${POINTS[i].name.split(" (")[0]}</td>
+      <td><span class="runner">${VASK_RUNNERS[i-1]}</span></td>
+      <td>${(dist/1000).toFixed(2)} km</td>
+      <td>${fmt(vSplit)} ${vBadge}</td>
+      <td>${pace(vSplit, dist)}</td>
+      <td>${fmt(sSplit)} ${sBadge}</td>
+      <td>${pace(sSplit, dist)}</td>
+      <td class="${gapCls}">${gapStr}</td>
+    </tr>`;
+  }
+  html += `</tbody>`;
+  t.innerHTML = html;
+
+  // click to jump
+  t.querySelectorAll("tr.row-clickable").forEach(tr => {
+    tr.addEventListener("click", () => {
+      const target = parseInt(tr.dataset.jump);
+      raceT = target;
+      paused = true;
+      playBtn.textContent = "▶ Spill av";
+      updateAll();
+    });
+  });
+})();
+
+// ============================================================================
+// ANIMATION
+// ============================================================================
+
+let raceT = 0;
+let paused = true;
+let speed = 50;
+let lastFrame = 0;
+
+const playBtn = document.getElementById("play-btn");
+const scrub = document.getElementById("scrub");
+const scrubNow = document.getElementById("scrub-now");
+const speedSel = document.getElementById("speed");
+
+playBtn.addEventListener("click", () => {
+  paused = !paused;
+  if (!paused && raceT >= TOTAL_TIME) raceT = 0;
+  playBtn.textContent = paused ? "▶ Spill av" : "⏸ Pause";
+});
+
+scrub.addEventListener("input", () => {
+  raceT = parseInt(scrub.value);
+  paused = true;
+  playBtn.textContent = "▶ Spill av";
+  updateAll();
+});
+
+speedSel.addEventListener("change", () => {
+  speed = parseFloat(speedSel.value);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    playBtn.click();
+  }
+});
+
+function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+}
+
+// Find which leg a team is on at time t, return { legIdx, fracInLeg, distSoFar }
+function teamPosition(cum, t) {
+  if (t <= 0) return { legIdx: 0, fracInLeg: 0, distSoFar: 0, finished: false };
+  const total = cum[cum.length - 1];
+  if (t >= total) return { legIdx: 15, fracInLeg: 1, distSoFar: TOTAL_DIST, finished: true };
+  for (let i = 0; i < cum.length - 1; i++) {
+    if (t >= cum[i] && t < cum[i+1]) {
+      const f = (t - cum[i]) / (cum[i+1] - cum[i]);
+      const dist = CUM_DIST[i] + f * LEG_DISTANCES[i];
+      return { legIdx: i + 1, fracInLeg: f, distSoFar: dist, finished: false };
+    }
+  }
+  return { legIdx: 15, fracInLeg: 1, distSoFar: TOTAL_DIST, finished: true };
+}
+
+function placeTeamDot(dotEl, distSoFar) {
+  const frac = distSoFar / TOTAL_DIST;
+  const pt = mainPath.getPointAtLength(Math.min(frac, 1) * totalLength);
+  dotEl.setAttribute("transform", `translate(${pt.x},${pt.y})`);
+}
+
+const hudRaceTime = document.getElementById("hud-race-time");
+const hudLegNum = document.getElementById("hud-leg-num");
+const hudAugRunner = document.getElementById("hud-aug-runner");
+const hudAugDist = document.getElementById("hud-aug-dist");
+const hudAugLeg = document.getElementById("hud-aug-leg");
+const hudSanDist = document.getElementById("hud-san-dist");
+const hudSanLeg = document.getElementById("hud-san-leg");
+const hudGap = document.getElementById("hud-gap");
+const hudLeader = document.getElementById("hud-leader");
+
+const stageHeader = document.getElementById("stage-header");
+const shNum = document.getElementById("sh-num");
+const shName = document.getElementById("sh-name");
+const shRunner = document.getElementById("sh-runner");
+const shDist = document.getElementById("sh-dist");
+let lastShownLeg = -1;
+
+function fmtKm(m) { return (m/1000).toFixed(2).replace(".", ",") + " km"; }
+
+function updateAll() {
+  const vPos = teamPosition(VASK_CUM, raceT);
+  const sPos = teamPosition(SANNA_CUM, raceT);
+  placeTeamDot(augDot, vPos.distSoFar);
+  placeTeamDot(sanDot, sPos.distSoFar);
+
+  scrub.value = raceT;
+  scrubNow.textContent = fmtTime(raceT);
+
+  hudRaceTime.textContent = fmtTime(raceT);
+
+  // Each team's current leg
+  const vLeg = vPos.finished ? 15 : Math.max(1, vPos.legIdx);
+  const sLeg = sPos.finished ? 15 : Math.max(1, sPos.legIdx);
+  // Show the leader's current location as the "place"
+  const leadLeg = Math.max(vLeg, sLeg);
+  hudLegNum.textContent = POINTS[leadLeg].name.split(" (")[0];
+
+  hudAugRunner.textContent = vPos.finished ? "Fullført" : VASK_RUNNERS[vLeg - 1];
+  hudAugDist.textContent = fmtKm(vPos.distSoFar);
+  hudAugLeg.textContent = `etappe ${vLeg}/15`;
+  hudSanDist.textContent = fmtKm(sPos.distSoFar);
+  hudSanLeg.textContent = `etappe ${sLeg}/15`;
+
+  // Stage header — follows Vaskeladden's current leg
+  if (vLeg !== lastShownLeg) {
+    shNum.textContent = vLeg;
+    shName.textContent = vPos.finished ? "Mål — Bislett Stadion" : POINTS[vLeg].name.split(" (")[0];
+    shRunner.textContent = vPos.finished ? "fullført — godt løpt!" : VASK_RUNNERS[vLeg - 1];
+    shDist.textContent = (LEG_DISTANCES[vLeg - 1] / 1000).toFixed(2).replace(".", ",");
+    // Pulse animation
+    stageHeader.style.animation = "none";
+    void stageHeader.offsetWidth;
+    stageHeader.style.animation = "header-pulse 600ms ease-out";
+    lastShownLeg = vLeg;
+  }
+  // Tint border purple if Sanna is on a later leg (Vaskeladden is behind)
+  stageHeader.classList.toggle("divergent", sLeg > vLeg);
+
+  const distGap = vPos.distSoFar - sPos.distSoFar;
+  let gapText, leaderText, gapColor;
+  if (raceT < 1) {
+    gapText = "—";
+    leaderText = "venter på start";
+    gapColor = "#FFFAEF";
+  } else if (Math.abs(distGap) < 3) {
+    gapText = "≈ 0 m";
+    leaderText = "side ved side";
+    gapColor = "#FFFAEF";
+  } else if (distGap > 0) {
+    gapText = `+${Math.round(distGap)} m`;
+    leaderText = "Vaskeladden foran";
+    gapColor = "#CFFF04";
+  } else {
+    gapText = `+${Math.round(-distGap)} m`;
+    leaderText = "Sanna foran";
+    gapColor = "#ACA8DF";
+  }
+  hudGap.textContent = gapText;
+  hudGap.style.color = gapColor;
+  hudLeader.textContent = leaderText;
+}
+
+function animTick(ts) {
+  if (lastFrame && !paused) {
+    const dt = (ts - lastFrame) / 1000;
+    raceT += dt * speed;
+    if (raceT >= TOTAL_TIME) {
+      raceT = TOTAL_TIME;
+      paused = true;
+      playBtn.textContent = "▶ Spill på nytt";
+    }
+    updateAll();
+  }
+  lastFrame = ts;
+  requestAnimationFrame(animTick);
+}
+
+updateAll();
+requestAnimationFrame(animTick);
+</script>
+</body>
+</html>
