@@ -903,6 +903,14 @@ function animTick(ts) {
 
 updateAll();
 requestAnimationFrame(animTick);
+
+// Auto-start playback shortly after load
+setTimeout(() => {
+  if (paused && raceT < 1) {
+    paused = false;
+    playBtn.textContent = "⏸ Pause";
+  }
+}, 1200);
 </script>
 </body>
 </html>
